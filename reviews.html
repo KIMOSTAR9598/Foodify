@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="Assets/foodify.png" type="image/png">
+    <link rel="stylesheet" href="theme1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodify</title>
+    <script src="script.js"></script>
+    <script src="JavaScript.js"></script>
+    <link rel="stylesheet" href="reviewstyle.css">
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const stars = document.querySelectorAll(".stars-input span");
+
+    stars.forEach((star, index) => {
+        star.addEventListener("click", () => {
+
+            stars.forEach((s, i) => {
+                if (i <= index) {
+                    s.classList.add("active");
+                } else {
+                    s.classList.remove("active");
+                }
+            });
+
+        });
+    });
+
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    // ⭐ stars
+    const stars = document.querySelectorAll(".stars-input span");
+
+    stars.forEach((star, index) => {
+        star.addEventListener("click", () => {
+            stars.forEach((s, i) => {
+                s.classList.toggle("active", i <= index);
+            });
+        });
+    });
+
+    // 📩 form submit
+    const form = document.querySelector(".add-review-form form");
+    const popup = document.getElementById("popup");
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault(); // يمنع الريلود
+
+        popup.style.display = "flex";
+
+        form.reset(); // يمسح الفورم
+        stars.forEach(s => s.classList.remove("active"));
+    });
+
+});
+
+// ❌ close popup
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+</head>
+
+
+
+<body>
+<header>
+    <nav class="navbar">
+        
+        <div class="logo">
+            <a href="home.html" title="Go to home page">
+        <img src="Assets/foodify.png" alt="Foodify Logo">
+        <span>Foodify</span>
+        </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="menu.html" title="Go to Menu page">Menu</a></li>
+            <li><a href="restaurants.html" title="Go to restaurants page">Restaurants</a></li>
+            <li><a href="booking.html" title="Go to Booking page">Booking</a></li>
+            <li><a href="delivery.html" title="Go to Delivery page">Delivery</a></li>
+            <li><a href="contact.html" title="Go to Contact page">Contact</a></li>
+            <li><a href="reviews.html" title="Go to Reviews page">Reviews</a></li>
+            <li><a href="media.html" title="Go to Media page">Media</a></li>
+        </ul>
+        <div class="icons">
+
+                <span class="icon layout-btn" onclick="toggleLayout()">🔄</span>
+                <span class="icon theme-btn" onclick="toggleDarkMode()">🌞</span>
+
+            </div>
+
+
+    </nav>
+</header>
+
+    <main class="container">
+
+    <h1 class="section-title">Customer Reviews</h1>
+
+    <!-- REVIEWS -->
+    <div class="reviews-grid">
+
+        <div class="review-card">
+            <div class="user-info">
+                <img src="https://i.pravatar.cc/150?u=1">
+                <div>
+                    <h3>Sarah J.</h3>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+            <p>Amazing pizza! The atmosphere was vibrant...</p>
+        </div>
+
+        <div class="review-card">
+            <div class="user-info">
+                <img src="https://i.pravatar.cc/150?u=2">
+                <div>
+                    <h3>Mark D.</h3>
+                    <div class="stars">★★★★☆</div>
+                </div>
+            </div>
+            <p>Great burgers, service slightly slow...</p>
+        </div>
+
+        <div class="review-card">
+            <div class="user-info">
+                <img src="https://i.pravatar.cc/150?u=3">
+                <div>
+                    <h3>Aisha Khan</h3>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+            <p>Best experience! Pasta was divine...</p>
+        </div>
+
+        <div class="review-card">
+            <div class="user-info">
+                <img src="https://i.pravatar.cc/150?u=4">
+                <div>
+                    <h3>David Chen</h3>
+                    <div class="stars">★★★★★</div>
+                </div>
+            </div>
+            <p>Great food, service, and atmosphere.</p>
+        </div>
+
+    </div>
+
+    <!-- ADD REVIEW -->
+    <div class="add-review-form">
+
+        <h2>Add Your Review</h2>
+
+        <form>
+
+            <div class="form-row">
+
+                <div class="input-group">
+                    <label>Name</label>
+                    <input type="text" placeholder="Enter your name">
+                </div>
+
+                <div class="input-group">
+                    <label>Rating</label>
+                    <div class="stars-input">
+                        <span>★</span>
+                        <span>★</span>
+                        <span>★</span>
+                        <span>★</span>
+                        <span>★</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="input-group">
+                <label>Your Review</label>
+                <textarea placeholder="Write your review..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit">Submit Review</button>
+
+        </form>
+        <!-- POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-box">
+        <h3>Review Sent ✅</h3>
+        <p>Your review has been submitted successfully!</p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+
+    </div>
+
+</main>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-col">
+            <h2 class="footer-logo">Foodify</h2>
+            <p>Delicious food delivered fast to your door.</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: support@foodify.com</p>
+            <p>Phone: +20 123 456 789</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Follow Us</h3>
+            <div class="socials">
+                <span>🌐</span>
+                <span>📘</span>
+                <span>📸</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Foodify. All rights reserved.</p>
+    </div>
+
+</footer>
+</body>
+</html>

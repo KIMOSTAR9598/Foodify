@@ -1,0 +1,64 @@
+/* MAIN */
+main {
+    padding: 60px 20px;
+    background: #fafafa;
+    text-align: center;
+}
+
+/* FORM BOX */
+#form {
+    width: 400px;
+    margin: auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* LABEL */
+label {
+    display: block;
+    text-align: left;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+/* INPUT */
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #ff4d4d, #ff7f27);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.03);
+}
+
+/* MESSAGE */
+#confirmationMessage {
+    display: none;
+    margin-top: 30px;
+    background: #d4edda;
+    padding: 20px;
+    border-radius: 12px;
+    font-size: 20px;
+    color: #155724;
+    width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}

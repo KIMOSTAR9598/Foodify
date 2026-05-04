@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="Assets/foodify.png" type="image/png">
+    <link rel="stylesheet" href="theme1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodify</title>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="contactstyle.css">
+    <script src="JavaScript.js"></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const form = document.getElementById("contactForm");
+    const popup = document.getElementById("popup");
+
+    if (form) {
+        form.addEventListener("submit", function(e) {
+            e.preventDefault();
+            popup.style.display = "flex";
+            form.reset();
+        });
+    }
+
+});
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        
+        <div class="logo">
+            <a href="home.html" title="Go to home page">
+        <img src="Assets/foodify.png" alt="Foodify Logo">
+        <span>Foodify</span>
+        </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="menu.html" title="Go to Menu page">Menu</a></li>
+            <li><a href="restaurants.html" title="Go to restaurants page">Restaurants</a></li>
+            <li><a href="booking.html" title="Go to Booking page">Booking</a></li>
+            <li><a href="delivery.html" title="Go to Delivery page">Delivery</a></li>
+            <li><a href="contact.html" title="Go to Contact page">Contact</a></li>
+            <li><a href="reviews.html" title="Go to Reviews page">Reviews</a></li>
+            <li><a href="media.html" title="Go to Media page">Media</a></li>
+        </ul>
+        <div class="icons">
+
+                <span class="icon layout-btn" onclick="toggleLayout()">🔄</span>
+                <span class="icon theme-btn" onclick="toggleDarkMode()">🌞</span>
+
+            </div>
+
+
+    </nav>
+</header>
+
+<!-- Main Section -->
+<main class="contact-container">
+
+    <!-- LEFT: FORM -->
+    <div class="contact-form">
+
+        <h2>Send Us a Message</h2>
+
+        <form id="contactForm">
+
+            <input type="text" placeholder="Full Name" required>
+
+            <input type="email" placeholder="Email" required>
+
+            <input type="text" placeholder="Subject">
+
+            <textarea placeholder="Your Message..." required></textarea>
+
+            <button type="submit">SEND MESSAGE</button>
+
+        </form>
+
+    </div>
+
+    <!-- RIGHT: INFO -->
+    <div class="contact-info">
+
+        <h3>Get In Touch</h3>
+        <p>📍 Cairo, Egypt</p>
+        <p>📞 +20 123 456 789</p>
+        <p>📧 support@foodify.com</p>
+        <br>
+        <h4>Follow Us</h4>
+        <p>Facebook | Instagram | Twitter</p>
+
+        <!-- MAP -->
+        <div class="map">
+            <iframe 
+                src="https://maps.google.com/maps?q=Cairo,Egypt&output=embed">
+            </iframe>
+        </div>
+
+    </div>
+
+</main>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-box">
+        <h3>Message Sent ✅</h3>
+        <p>We will contact you soon!</p>
+        <button onclick="closePopup()">OK</button>
+    </div>
+</div>
+<hr>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-col">
+            <h2 class="footer-logo">Foodify</h2>
+            <p>Delicious food delivered fast to your door.</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: support@foodify.com</p>
+            <p>Phone: +20 123 456 789</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Follow Us</h3>
+            <div class="socials">
+                <span>🌐</span>
+                <span>📘</span>
+                <span>📸</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Foodify. All rights reserved.</p>
+    </div>
+
+</footer>
+</body>
+</html>

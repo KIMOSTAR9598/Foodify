@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+ <head>
+    <link rel="icon" href="Assets/foodify.png" type="image/png">
+     <link rel="stylesheet" href="theme1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodify</title>
+    <script src="JavaScript.js"></script>
+    <link rel="stylesheet" href="bookingstyle.css">
+    <script src="script.js"></script>
+</head>
+<body>
+    <header>
+    <nav class="navbar">
+        
+        <div class="logo">
+            <a href="home.html" title="Go to home page">
+        <img src="Assets/foodify.png" alt="Foodify Logo">
+        <span>Foodify</span>
+        </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="menu.html" title="Go to Menu page">Menu</a></li>
+            <li><a href="restaurants.html" title="Go to restaurants page">Restaurants</a></li>
+            <li><a href="booking.html" title="Go to Booking page">Booking</a></li>
+            <li><a href="delivery.html" title="Go to Delivery page">Delivery</a></li>
+            <li><a href="contact.html" title="Go to Contact page">Contact</a></li>
+            <li><a href="reviews.html" title="Go to Reviews page">Reviews</a></li>
+            <li><a href="media.html" title="Go to Media page">Media</a></li>
+        </ul>
+        <div class="icons">
+
+                <span class="icon layout-btn" onclick="toggleLayout()">🔄</span>
+                <span class="icon theme-btn" onclick="toggleDarkMode()">🌞</span>
+
+            </div>
+
+
+    </nav>
+</header>
+
+    <main>
+
+    <section id="form">
+
+        <form id="bookingForm">
+
+            <label>Name</label>
+            <input type="text" placeholder="Enter full name" required>
+
+            <label>Phone</label>
+            <input type="number" placeholder="Enter phone number" required>
+
+            <label>People</label>
+            <input type="number" placeholder="Enter no. of people" required>
+
+            <label>Date</label>
+            <input type="date" required>
+
+            <label>Time</label>
+            <input type="time" required>
+
+            <label>Notes</label>
+            <input type="text" placeholder="Any notes...">
+
+            <button type="submit">BOOK NOW</button>
+
+        </form>
+
+    </section>
+
+    <!-- MESSAGE -->
+    <div id="confirmationMessage">
+        ✔ Your table is booked successfully 🎉
+    </div>
+
+</main>
+
+<!-- JS -->
+<script>
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    document.getElementById("confirmationMessage").style.display = "block";
+    document.getElementById("form").style.display = "none";
+});
+</script>
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-col">
+            <h2 class="footer-logo">Foodify</h2>
+            <p>Delicious food delivered fast to your door.</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: support@foodify.com</p>
+            <p>Phone: +20 123 456 789</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Follow Us</h3>
+            <div class="socials">
+                <span>🌐</span>
+                <span>📘</span>
+                <span>📸</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Foodify. All rights reserved.</p>
+    </div>
+
+</footer>
+</body>
+</html>

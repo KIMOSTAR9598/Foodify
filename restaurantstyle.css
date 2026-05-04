@@ -1,0 +1,104 @@
+body {
+background: white;
+
+}
+.button{
+     font-weight: bold;
+background-color:red;
+color:#f5f5f5;
+border:none;
+padding: 10px 15px;
+border-radius: 5px;
+}   
+.head{
+     justify-content: space-between;
+    display: flex;
+     margin: 1px 11px;
+     margin-right: 50px;
+    padding: 10px 15px;
+    border-radius: 5px; 
+     font-weight: bold;
+}
+
+.asc1{
+    display: inline;
+   
+}
+  
+.acs2{
+    margin-left: 15px;
+     border-radius: 5px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.title {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.filters {
+    text-align: center;
+    margin: 20px;
+}
+
+.filters button {
+    margin: 5px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: none;
+    background: #ddd;
+}
+
+
+.filters .active {
+    background: red;
+    color: white;
+}
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    justify-items: center;
+    padding: 10px;
+    box-sizing: border-box;
+     gap: 10px;
+    padding: 10px 20px;
+
+}
+
+.card {
+   width: 80%;
+   box-sizing: border-box;
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    padding-bottom: 10px;
+}
+
+.card img {
+    width:100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 8px 0 2px;
+}
+
+.card p {
+    color: rgb(16, 3, 3);
+}
+
+.rating {
+    margin: 5px 0;
+}
+
+.card button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 8px;
+    width: 80%;
+    border-radius: 5px;
+    cursor: pointer;
+}

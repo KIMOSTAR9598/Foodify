@@ -1,0 +1,173 @@
+main {
+    background: white; 
+}
+
+body {
+    background: white;
+}
+
+.page-title,
+body>h2 {
+    text-align: center;
+    font-size: 42px;
+    margin: 40px 0 20px;
+    letter-spacing: 2px;
+}
+
+.categories-bar {
+    max-width: 1200px;
+    margin: 0 auto 30px;
+    background: white;
+    padding: 15px;
+    border-radius: 50px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.categories-bar button {
+    padding: 10px 22px;
+    border-radius: 25px;
+    border: 2px solid var(--black);
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+    background: transparent;
+}
+
+.categories-bar button:hover {
+    transform: scale(1.05);
+    background: orange;
+    border-color: orange;
+    color: white;
+}
+
+.categories-bar button.active {
+    background: orange;
+    color: white;
+    border-color: orange;
+}
+
+section h2 {
+    margin: 30px auto;
+    max-width: 1200px;
+}
+
+section h3 {
+    margin: 20px 5%;
+    color: gray;
+}
+
+.menu {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.card h3 {
+    margin: 10px 0;
+}
+
+.card p {
+    color: gray;
+    font-size: 13px;
+    padding: 0 10px;
+    min-height: 40px;
+}
+
+.rating {
+    margin: 10px 0;
+    color:orange;
+    font-weight: bold;
+}
+
+.price {
+    display: block;
+    color: red;
+    font-weight: bold;
+    margin: 8px 0;
+    font-size: 18px;
+}
+
+.card button {
+    margin: 10px 0 15px;
+    padding: 10px 25px;
+    border: none;
+    border-radius: 20px;
+    background: black;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.card button:hover {
+    transform: scale(1.08);
+    letter-spacing: 1px;
+    background: orange;
+}
+
+
+
+@media (max-width: 992px) {
+    .menu {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    nav {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 15px;
+        padding: 10px;
+    }
+
+    nav h1 {
+        font-size: 18px;
+    }
+
+    nav a {
+        flex-shrink: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .menu {
+        grid-template-columns: 1fr;
+    }
+
+    .categories-bar {
+        overflow-x: auto;
+        justify-content: flex-start;
+        border-radius: 20px;
+        white-space: nowrap;
+    }
+
+    .categories-bar button {
+        flex-shrink: 0;
+    }
+}

@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="Assets/foodify.png" type="image/png">
+    <link rel="stylesheet" href="theme1.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foodify</title>
+    <script src="script.js"></script>
+    <style>
+/* BANNER */
+.banner {
+    width: 100%;
+    overflow: hidden;
+}
+
+.slider {
+    width: 100%;
+}
+
+.track {
+    display: flex;
+    width: max-content;
+    animation: scroll 25s linear infinite;
+}
+
+.track img {
+    width: 100vw;
+    height: 250px;
+    object-fit: cover;
+}
+
+
+@keyframes scroll {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.banner:hover .track {
+    animation-play-state: paused;
+}
+
+
+
+/* section */
+/* SECTION */
+.top-rated {
+    padding: 60px;
+    background: #fafafa;
+}
+
+.top-rated h2 {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 28px;
+}
+
+/* GRID */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* CARD */
+.card {
+    display: flex;
+    align-items: center;
+    background: #e9e9e9;
+    border-radius: 15px;
+    overflow: hidden;
+    text-decoration: none; 
+    color: inherit; 
+    transition: 0.3s;
+}
+
+/* HOVER */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* IMAGE */
+.card img {
+    width: 220px;
+    height: 140px;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+/* INFO */
+.info {
+    padding: 20px;
+    flex: 1;
+}
+
+.info h3 {
+    margin-bottom: 5px;
+    color: #111;
+}
+
+.info p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* RATING */
+.rating {
+    margin-top: 10px;
+    font-weight: bold;
+    color: #e63946;
+}
+
+/* SECTION */
+.offers {
+    padding: 60px 20px;
+    background: #f5f5f5;
+}
+
+.offers h2 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+/* GRID */
+.offers .card {
+    display: flex;
+    flex-direction: column; /* ده أهم سطر */
+    
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+/* CARD */
+.offers .card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.offers .card:hover {
+    transform: translateY(-8px);
+}
+
+/* IMAGE */
+.offers .card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block; /* يشيل الفراغ الأبيض */
+}
+
+/* CONTENT */
+.offers .card-content {
+    padding: 20px;
+    text-align: center;
+}
+
+.offers .card-content h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.offers .card-content p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+/* PRICE */
+.offers .price {
+    display: block;
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.offers .price del {
+    color: gray;
+    margin-left: 8px;
+}
+
+/* RATING */
+.offers .rating {
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+/* BUTTON */
+.offers button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: black;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.offers button:hover {
+    background: #333;
+}
+
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav class="navbar">
+        
+        <div class="logo">
+            <a href="home.html" title="Go to home page">
+        <img src="Assets/foodify.png" alt="Foodify Logo">
+        <span>Foodify</span>
+        </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="menu.html" title="Go to Menu page">Menu</a></li>
+            <li><a href="restaurants.html" title="Go to restaurants page">Restaurants</a></li>
+            <li><a href="booking.html" title="Go to Booking page">Booking</a></li>
+            <li><a href="delivery.html" title="Go to Delivery page">Delivery</a></li>
+            <li><a href="contact.html" title="Go to Contact page">Contact</a></li>
+            <li><a href="reviews.html" title="Go to Reviews page">Reviews</a></li>
+            <li><a href="media.html" title="Go to Media page">Media</a></li>
+        </ul>
+        <div class="icons">
+
+                <span class="icon layout-btn" onclick="toggleLayout()">🔄</span>
+                <span class="icon theme-btn" onclick="toggleDarkMode()">🌞</span>
+
+            </div>
+
+
+    </nav>
+</header>
+
+<main>
+    <section class="banner">
+    <div class="slider">
+        <div class="track">
+
+            <img src="Assets/banner1.png" alt="">
+            <img src="Assets/banner2.png" alt="">
+            <img src="Assets/banner3.png" alt="">
+
+            <img src="Assets/banner1.png" alt="">
+            <img src="Assets/banner2.png" alt="">
+            <img src="Assets/banner3.png" alt="">
+
+
+        </div>
+    </div>
+</section>
+
+<section class="offers"> 
+    <h2 class="section-title">The Offers</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <img src="Assets/offers/offer_1.png" alt="Chicken Offer">
+
+            <div class="card-content">
+                <h3>Chicken Lover Combo</h3>
+                <p>Grilled Chicken + Chicken Soup + Orange Juice</p>
+
+                <span class="price">
+                    350 EGP <del>430</del>
+                </span>
+
+                <div class="rating">🔥 Best Offer</div>
+
+                <button>Order Offer</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="Assets/offers/offer_2.png" alt="Beef Offer">
+
+            <div class="card-content">
+                <h3>Beef Master Meal</h3>
+                <p>Beef Steak + Green Salad + Soft Drink</p>
+
+                <span class="price">
+                    450 EGP <del>500</del>
+                </span>
+
+                <div class="rating">🔥 Popular</div>
+
+                <button>Order Offer</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="Assets/offers/offer_3.png" alt="Light Offer">
+
+            <div class="card-content">
+                <h3>Sweet & Light Combo</h3>
+                <p>Ceasre Salad + Chocolate Cake + Coffee</p>
+
+                <span class="price">
+                    220 EGP <del>280</del>
+                </span>
+
+                <div class="rating">🔥 Light Meal</div>
+
+                <button>Order Offer</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+<section class="top-rated">
+    <h2>Top Rated Restaurants</h2>
+
+    <div class="cards">
+
+        <a href="https://egypt.kfc.me/?lng=ro" class="card">
+            <img src="https://th.bing.com/th/id/OIP.6A7Zeh0Q4WnfspcnfYXhWQHaEK?w=302&h=180&c=7&r=0&o=5&dpr=1.3&pid=1.7">
+            <div class="info">
+                <h3>KFC</h3>
+                <p>Fried Chicken</p>
+
+                <div class="rating">
+                    ⭐ 5.0
+                </div>
+            </div>
+        </a>
+
+       <a href="https://www.papajohnsegypt.com/" class="card">
+            <img src="https://th.bing.com/th/id/OIP.8J2ybnYJ2nCGR_3pp27rWgHaF7?w=242&h=194&c=7&r=0&o=5&dpr=1.3&pid=1.7">
+            <div class="info">
+                <h3>Papa John's</h3>
+                <p>Pizza</p>
+
+                <div class="rating">
+                    ⭐ 4.7
+                </div>
+            </div>
+        </a>
+
+        <a href="restaurant.html" class="card">
+            <img src="https://th.bing.com/th/id/OIP.d-fNVhsMalRu0wttpwtfuAHaHc?w=180&h=181&c=7&r=0&o=5&dpr=1.3&pid=1.7">
+            <div class="info">
+                <h3>Toren Burger</h3>
+                <p>Fast Food</p>
+
+                <div class="rating">
+                    ⭐ 4.9
+                </div>
+            </div>
+        </a>
+
+    </div>
+</section>
+
+
+</main>
+
+
+
+
+
+
+<footer class="footer">
+
+    <div class="footer-container">
+
+        <div class="footer-col">
+            <h2 class="footer-logo">Foodify</h2>
+            <p>Delicious food delivered fast to your door.</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Contact</h3>
+            <p>Email: support@foodify.com</p>
+            <p>Phone: +20 123 456 789</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Follow Us</h3>
+            <div class="socials">
+                <span>🌐</span>
+                <span>📘</span>
+                <span>📸</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Foodify. All rights reserved.</p>
+    </div>
+
+</footer>
+
+</body>
+</html>
